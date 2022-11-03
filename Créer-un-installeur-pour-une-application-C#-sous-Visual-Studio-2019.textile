@@ -1,0 +1,66 @@
+<h3>Ajouter l'extension</h3>
+Lancer Visual Studio et ouvrir le projet.
+Menu Extensions > Gérer les extensions
+Aller dans "en ligne", taper dans la recherche "Installer" pour trouver "Microsoft Visual Studio Installer Project".
+Cliquer sur Télécharger.
+Fermer VS pour terminer l'installation.
+L'outil d'installation va se lancer précisant le composant qui va être installé : cliquer sur Modify.
+Laisser l'installation se faire puis cliquer sur Close.
+Relancer Visual Studio et ouvrir à nouveau le projet.
+
+<h3>Créer le projet Setup</h3>
+Dans "Explorateur de solutions", clic droit sur la solution > Ajouter > Nouveau projet.
+Dans la zone de recherche, taper "Installer" et sélectionner "Setup Wizard - create a Windows Installer project with the aid of a wizard". 
+Cliquer sur Suivant.
+Au niveau du nom, donner le nom de votre choix (le reste de ce mode opératoire a été fait avec le nom "Setup" mais il est préférable de donner un nom plus parlant, contenant le nom du projet, car ce nom sera celui qui apparait lors de l'installation de l'application) puis cliquer sur Créer.
+La fenêtre "Welcome to the setup project wizard" apparait : cliquer sur Suivant.
+Sélectionner "Create un setup for a Windows application" puis Suivant.
+Dans la fenêtre "Choose project outputs to include", cocher "Sortie principale from…" puis Suivant.
+Dans la fenêtre "Choose files to include", cliquer directement sur Suivant.
+Dernière fenêtre, cliquer sur Terminer.
+Au bout d'un moment, le projet Setup est ajouté à la solution.
+
+<h3>Ajouter une icône pour le projet</h3>
+En dehors de Visual Studio, créer un fichier image de 128x128 contenant une image représentative de l'application (qui servira d'icône).
+Convertir cette image en ".ico" (il existe des sites de conversion gratuite).
+Si l'onglet "File System (Setup)" ne s'est pas ouvert au milieu, dans "Explorateur de solutions", clic droit sur le projet "Setup" > View > Système de fichiers.
+Dans l'onglet "File System (Setup)", clic droit sur "Application Folder" > Add > Fichier.
+Sélectionner le fichier contenant l'icône : il va être ajouté à droite (contenu du dossier "Application Folder") et aussi dans "Explorateur de solutions".
+Dans l'onglet "File System (Setup)", sélectionner "Application Folder".
+Dans la partie droite faire un clic droit sur "Sortie principale from…" et sélectionner "Create Shortcut to Sortie principale from…" ("Shortcut to Sortie principale from …" a été ajouté et dans "Explorateur de solutions", projet "Setup", "Sortie principale from … (Active)" a été ajouté).
+Toujours dans la partie droite de "File System (Setup)", dossier "Application Folder", faire un clic droit sur le raccourci "Shortcut to Sortie principale from …" > renommer et donner juste le nom de l'application.
+Une fois renommé, déplacer le raccourci (drag and drop) dans le dossier "User's desktop" (à gauche).
+Clic gauche sur le dossier "User's Desktop" pour le sélectionner : normalement il contient le précédent raccourci.
+Clic sur le raccourci pour voir ses propriétés (dans l'onglet des propriétés).
+Sélectionner la propriété "Icon", cliquer sur la petite flèche > browse.
+Dans la nouvelle fenêtre, cliquer sur Browse. 
+Une fenêtre s'ouvre, double cliquer sur "Application folder", sélectionner le fichier ico puis OK.
+Le dessin de l'icône apparait dans la fenêtre précédente : le sélectionner puis OK.
+De retour dans "Application Folder", refaire les mêmes manipulations pour créer le shortcut mais cette fois pour le mettre dans "User's Program Menu" (repartir de l'étape du clic droit sur "Sortie principale from…" pour sélectionner "Create Shortcut …").
+
+<h3>Générer le setup</h3>
+Dans "Explorateur de solutions", clic sur le projet "Setup" (pour le sélectionner) et, dans la partie "Propriétés" (comme pour les propriétés d'objets graphiques), changer Author (mettre votre nom) et Manufacturer (mettre le nom  de l'application : c'est le nom qui sera utilisé pour créer le dossier lors de l'installation de l'application).
+Menu "Générer > Gestionnaire de configuration".
+"Configuration de la solution active" : sélectionner "Debug" et dans le tableau, cocher toutes les cases "Générer".
+"Configuration de la solution active" : sélectionner "Release" et dans le tableau, cocher toutes les cases "Générer".
+Cliquer sur Fermer.
+Dans "Explorateur de solutions", clic droit sur la solution > générer la solution (attendre la fin : icône de génération tout en bas).
+
+<h3>Exécuter le setup pour installer l'application</h3>
+Dans "Explorateur de solutions", clic droit sur le projet "Setup" > Ouvrir le dossier dans l'Explorateur de fichiers.
+Aller dans le dossier "release".
+Il contient 2 fichiers : setup.exe et setup.msi. Le fichier setup.msi est un installeur indépendant : il contient tous les fichiers nécessaires pour faire tourner l'application (excepté bien sûr la BDD). Il est donc possible de donner juste ce fichier.
+Pour tester, copier ce fichier à un autre endroit du disque (en dehors du projet).
+Double cliquer sur ce fichier : la fenêtre "Bienvenue dans l'Assistant Installation de Setup" s'ouvre.
+Garder le dossier proposé, sélectionner "Tout le monde" puis cliquer sur Suivant.
+Confirmer en cliquant à nouveau sur Suivant.
+A la fin de l'installation, cliquer sur "Fermer".
+Normalement :
+- un raccourci a été ajouté sur le bureau et dans le menu Démarrer.
+- dans le dossier "Program Files (x86)", un dossier du nom du projet a été ajouté, contenant le dossier setup qui lui-même contient une liste de fichiers.
+
+<h3>Tester l'application</h3>
+Double cliquer sur le raccourci sur le bureau (ou dans le menu) pour lancer l'application et la tester (donc sans avoir à passer par Visual Studio).
+
+<h3>Conclusion</h3>
+Dans la présentation de l'application, il faut préciser où trouver le fichier setup.msi et expliquer qu'il permet d'installer l'application.
