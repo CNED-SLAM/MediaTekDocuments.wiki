@@ -1,0 +1,113 @@
+Voici quelques informations pour expliquer comment l'application actuelle accède à l'API REST.
+
+<h3>Installer le package Newtonsoft.json</h3>
+Le package Newtonsoft.json a été installé de la façon suivante :
+Menu Project > Gérer les packages Nuget 
+Onglet "Parcourir", chercher le package et l'installer.
+
+<h3>Créer une classe indépendante d'accès à l'API (ApiRest)</h3>
+La classe doit être un singleton.
+<strong>Connexion à l'API :</strong>
+<pre><code>private readonly HttpClient httpClient;
+ttpClient = new HttpClient() { BaseAddress = new Uri(uriApi) };</code></pre>
+avec uriApi contenant l'adresse de l'API.
+Si authentification basique à prendre en compte :
+<pre><code>if (!String.IsNullOrEmpty(authenticationString))
+{
+    String base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.ASCIIEncoding.ASCII.GetBytes(authenticationString));
+    httpClient.DefaultRequestHeaders.Add("Authorization", "Basic " + base64EncodedAuthenticationString);
+}</code></pre>
+avec authenticationString contenant le couple "login:pwd" de l'authentification.
+<strong>Envoi et récupération de l'information :</strong>
+<pre><code>private HttpResponseMessage httpResponse;
+public JObject RecupDistant(string methode, string message)
+{
+    // envoi du message et attente de la réponse
+    switch (methode)
+    {
+        case "GET":
+            httpResponse = httpClient.GetAsync(message).Result;
+            break;
+        case "POST":
+            httpResponse = httpClient.PostAsync(message, null).Result;
+            break;
+        case "PUT":
+            httpResponse = httpClient.PutAsync(message, null).Result;
+            break;
+        case "DELETE":
+            httpResponse = httpClient.DeleteAsync(message).Result;
+            break;
+        // methode incorrecte
+        default:
+            return new JObject();
+    }
+    // récupération de l'information retournée par l'api
+    return httpResponse.Content.ReadAsAsync<JObject>().Result;
+}</code></pre>
+avec methode qui contient la méthode d'envoi vers l'API et message qui contient la suite de l'url à coller à l'url de l'api.
+
+<h3>Exploiter la classe d'accès à l'API REST</h3>
+Dans une autre classe (ici, Access), on va exploiter la classe ApiRest.
+Le but est de faire appel à l'API REST qui retourne une réponse au format json, sous la forme :
+- code : code http de retour (200, 400, 401, 500)
+- message : message correspondant au code ("OK", "requete invalide", "authentification incorrecte", "erreur serveur")
+- result : {résultat au format json}
+Une fois la réponse obtenue, il faut la convertir en liste d'objets (partie result) 
+<strong>Méthode générique d'envoi et de traitement de la réponse</strong>
+Méthode générique qui reçoit en paramètre la méthode HTTP de transfert (GET, POST...) ainsi que le message à envoyer à l'API (partie à ajouter à la suite de l'URL), et qui retourne une liste d'objets avec le contenu de la partie "result" de la réponse.
+<pre><code>private List<T> TraitementRecup<T> (String methode, String message)
+{
+    List<T> liste = new List<T>();
+    try
+    {
+        JObject retour = api.RecupDistant(methode, message);
+        // extraction du code retourné
+        String code = (String)retour["code"];
+        if (code.Equals("200"))
+        {
+            // dans le cas du GET (select), récupération de la liste d'objets
+            if (methode.Equals(GET))
+            {
+                String resultString = JsonConvert.SerializeObject(retour["result"]);
+                // construction de la liste d'objets à partir du retour de l'api
+                liste = JsonConvert.DeserializeObject<List<T>>(resultString, new CustomBooleanJsonConverter());
+            }
+        }
+        else
+        {
+            Console.WriteLine("code erreur = " + code + " message = " + (String)retour["message"]);
+        }
+    }catch(Exception e)
+    {
+        Console.WriteLine("Erreur lors de l'accès à l'API : "+e.Message);
+        Environment.Exit(0);
+    }
+    return liste;
+}</code></pre>
+Attention, la méthode DeserializeObject ne sait pas gérer directement la conversion des booléen, d'où l'utilisation d'une classe qu'il faut insérer en privé directement dans la classe actuelle :
+<pre><code>private sealed class CustomBooleanJsonConverter : JsonConverter<bool>
+{
+    public override bool ReadJson(JsonReader reader, Type objectType, bool existingValue, bool hasExistingValue, JsonSerializer serializer)
+    {
+        return Convert.ToBoolean(reader.ValueType == typeof(string) ? Convert.ToByte(reader.Value) : reader.Value);
+    }
+
+    public override void WriteJson(JsonWriter writer, bool value, JsonSerializer serializer)
+    {
+        serializer.Serialize(writer, value);
+    }
+}</code></pre>
+<strong>Utilisation de la méthode précédente</strong>
+Il est alors possible d'utiliser cette méthode pour  remplir n'importe quelle liste d'objets :
+<pre><ode>List<Livre> lesLivres = TraitementRecup<Livre>(GET, "livre");</code></pre>
+Dans le cas où il faut aussi envoyer un json dans l'url, par exemple pour demander d'ajouter un tuple, il faut utiliser la méthode statique SerializeObject de la classe JsonConvert et mettre en paramètre l'objet à transformer en json.
+Attention, si l'objet contient une propriété de type DateTime, il faut la convertir au format voulu (par exemple, pour MySQL, au format "yyyy-MM-dd"). Pour cela, un paramètre de conversion doit être ajouté à la méthode précédente. Par exemple :
+<pre><code>String jsonExemplaire = JsonConvert.SerializeObject(exemplaire, new CustomDateTimeConverter());</code></pre>
+Avec l'ajout en local de la classe suivante :
+<pre><code>private sealed class CustomDateTimeConverter : IsoDateTimeConverter
+{
+    public CustomDateTimeConverter()
+    {
+        base.DateTimeFormat = "yyyy-MM-dd";
+    }
+}</code></pre>
