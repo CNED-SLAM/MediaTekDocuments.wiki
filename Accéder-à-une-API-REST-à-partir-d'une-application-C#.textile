@@ -19,7 +19,7 @@ Si authentification basique à prendre en compte :
     httpClient.DefaultRequestHeaders.Add("Authorization", "Basic " + base64EncodedAuthenticationString);
 }</code></pre>
 avec authenticationString contenant le couple "login:pwd" de l'authentification.
-
+<br />
 <strong>Envoi et récupération de l'information :</strong>
 <pre><code>private HttpResponseMessage httpResponse;
 public JObject RecupDistant(string methode, string message)
@@ -58,7 +58,7 @@ Le but est de faire appel à l'API REST qui retourne une réponse au format json
 - message : message correspondant au code ("OK", "requete invalide", "authentification incorrecte", "erreur serveur")
 - result : {résultat au format json}
 Une fois la réponse obtenue, il faut la convertir en liste d'objets (partie result)
- 
+<br />
 <strong>Méthode générique d'envoi et de traitement de la réponse</strong>
 Méthode générique qui reçoit en paramètre la méthode HTTP de transfert (GET, POST...) ainsi que le message à envoyer à l'API (partie à ajouter à la suite de l'URL), et qui retourne une liste d'objets avec le contenu de la partie "result" de la réponse.
 <pre><code>private List<T> TraitementRecup<T> (String methode, String message)
