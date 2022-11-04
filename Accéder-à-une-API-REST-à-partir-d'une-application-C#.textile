@@ -6,7 +6,8 @@ Menu Project > Gérer les packages Nuget
 Onglet "Parcourir", chercher le package et l'installer.
 
 <h3>Créer une classe indépendante d'accès à l'API (ApiRest)</h3>
-La classe doit être un singleton.
+La classe doit être un singleton et intégrer le using suivant : 
+<pre><code>using Newtonsoft.Json.Linq;</code></pre>
 <strong>Connexion à l'API :</strong>
 <pre><code>private readonly HttpClient httpClient;
 ttpClient = new HttpClient() { BaseAddress = new Uri(uriApi) };</code></pre>
@@ -47,12 +48,16 @@ public JObject RecupDistant(string methode, string message)
 avec methode qui contient la méthode d'envoi vers l'API et message qui contient la suite de l'url à coller à l'url de l'api.
 
 <h3>Exploiter la classe d'accès à l'API REST</h3>
-Dans une autre classe (ici, Access), on va exploiter la classe ApiRest.
+Dans une autre classe (ici, Access), on va exploiter la classe ApiRest. Cette classe doit intégrer les using suivants : 
+<pre><code>using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;</code></pre>
 Le but est de faire appel à l'API REST qui retourne une réponse au format json, sous la forme :
 - code : code http de retour (200, 400, 401, 500)
 - message : message correspondant au code ("OK", "requete invalide", "authentification incorrecte", "erreur serveur")
 - result : {résultat au format json}
-Une fois la réponse obtenue, il faut la convertir en liste d'objets (partie result) 
+Une fois la réponse obtenue, il faut la convertir en liste d'objets (partie result)
+ 
 <strong>Méthode générique d'envoi et de traitement de la réponse</strong>
 Méthode générique qui reçoit en paramètre la méthode HTTP de transfert (GET, POST...) ainsi que le message à envoyer à l'API (partie à ajouter à la suite de l'URL), et qui retourne une liste d'objets avec le contenu de la partie "result" de la réponse.
 <pre><code>private List<T> TraitementRecup<T> (String methode, String message)
