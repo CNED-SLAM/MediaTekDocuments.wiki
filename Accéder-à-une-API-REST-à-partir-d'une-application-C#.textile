@@ -19,6 +19,7 @@ Si authentification basique à prendre en compte :
     httpClient.DefaultRequestHeaders.Add("Authorization", "Basic " + base64EncodedAuthenticationString);
 }</code></pre>
 avec authenticationString contenant le couple "login:pwd" de l'authentification.
+
 <strong>Envoi et récupération de l'information :</strong>
 <pre><code>private HttpResponseMessage httpResponse;
 public JObject RecupDistant(string methode, string message)
