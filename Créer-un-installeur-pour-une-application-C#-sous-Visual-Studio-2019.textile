@@ -63,4 +63,4 @@ Normalement :
 Double cliquer sur le raccourci sur le bureau (ou dans le menu) pour lancer l'application et la tester (donc sans avoir à passer par Visual Studio).
 
 <h3>Conclusion</h3>
-Dans la présentation de l'application, il faut préciser où trouver le fichier setup.msi et expliquer qu'il permet d'installer l'application.
+Dans la présentation de l'application, il faut préciser où trouver le fichier setup.msi et expliquer qu'il permet d'installer l'application (sans avoir Visual Studio).
