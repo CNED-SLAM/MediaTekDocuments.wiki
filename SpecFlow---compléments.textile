@@ -10,7 +10,7 @@ Onglet Parcourir, rechercher et installer :
 
 <h3>Accéder au fichier de configuration du projet à tester</h3>
 Dans le guide "Gérer les tests unitaires dans une application C#", présenté cette année, dans la séance B2.2 SQ7 S1, partie "2. Accéder à App.config", il y a un mode opératoire pour montrer comment faire pour que le projet de test puisse accéder à ce fichier qui contient le paramétrage pour se connecter à la BDD.
-Dans l'application MediatekFormations, le fichier App.config contient quelque chose de similaire : le coupe login/pwd pour accéder à l'API sécurisée.
+Dans l'application MediatekFormations, le fichier App.config contient quelque chose de similaire : le couple login/pwd pour accéder à l'API sécurisée.
 On pourrait donc penser qu'il suffirait de suivre la même logique pour permettre au projet SpecFlow d'accéder à App.config du projet à tester. Malheureusement cela ne fonctionne pas. Ou plutôt, l'intégration du lien fonctionne, mais il n'est pas pris en compte.
 La seule solution (moche) que j'ai actuellement trouvée, est la suivante :
 Dans la classe Access.cs, constructeur, mettre en dur le login/pwd au lieu de le récupérer dans App.config :
