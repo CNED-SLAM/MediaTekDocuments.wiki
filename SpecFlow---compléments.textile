@@ -71,15 +71,14 @@ Par exemple, pour simuler l'accès à l'onglet "tabLivres" :
 frmMediatek.Visible = true;
 tabonglet.SelectedTab = (TabPage) tabonglet.Controls["tabLivres"];</code></pre>
 <h5>Sélectionner une ligne dans un combo</h5>
-Spontanément, on aurait envie de faire un scénario du genre : 
+Pour sélectionner une ligne dans un combo afin d'obtenir un résultat avec un scénario du genre :  
 <pre><code>	When je sélectionne le genre 'Bande dessinée'
 	Then le nombre de livres obtenu est de 5</code></pre>
-Et dans le fichier de steps, on aimerait faire :
+Dans le fichier de steps, pour se positionner sur la ligne qui contient la valeur recherchée, on aurait envie d'affecter cette valeur (ici "Bande dessinée") dans SelectedItem. Mais cela ne fonctionne pas car le combo ne contient par une chaîne par ligne mais un objet (ici, de type Genre) par ligne. Il n'est même pas possible de créer un objet de type Genre pour l'intégrer : la recherche ne marchera pas. En revanche, il existe la méthode FindStringExact qui, à partir d'une chaîne, va retourner l'indice de la ligne correspondante. Il est alors possible de valoriser SelectedIndex pour se positionner sur la bonne ligne du combo (merci Guillaume pour la proposition de cette solution) : 
 <pre><code>public void WhenJeSelectionneLeGenre(string valeur)
 {
     ComboBox cbxLivresGenres = (ComboBox)GetTabPage("tabLivres").Controls["grpLivresRecherche"].Controls["cbxLivresGenres"];
-    cbxLivresGenres.SelectedItem = valeur;
+    int indiceLigne = cbxLivresGenres.FindStringExact(valeur);
+    cbxLivresGenres.SelectedIndex = indiceLigne;
 }</code></pre>
-Mais cela ne fonctionne pas car le combo ne contient par une chaîne par ligne mais un objet de type Genre par ligne. Il n'est même pas possible de créer un objet de type Genre pour l'intégrer : la recherche ne marchera pas.
-Actuellement la seule solution que j'ai trouvée, c'est non pas de faire une recherche par rapport à un contenu mais pas rapport à un indice de ligne, sachant que les lignes sont numérotées à partir de 0. Si par exemple on cherche la ligne d'indice 2 (donc la 3ème ligne du combo), il suffit d'affecter 2 dans le SelectedIndex du combo.
-Là encore, si l'un d'entre vous trouve la solution d'une recherche pas le nom, cela m'intéresse.
+
