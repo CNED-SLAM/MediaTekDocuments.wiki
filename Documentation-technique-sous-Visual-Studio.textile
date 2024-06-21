@@ -64,7 +64,7 @@ On peut voir la liste des classes du projet, et, si vous sélectionnez une class
 Attention, vous voyez les méthodes de la classe, mais aussi les méthodes héritées, provenant des classes mères.
 Si vous obtenez un message en rouge du type "<code>[Missing <summary> documentation for "N:NomNamespace"]</code>" (avec "NomNamespace" contenant le nom de votre Namespace), alors cela vient du fait qu'il manque un commentaire spécifique pour le namespace. Pour cela, dans Visual Studio, ouvrez le fichier Program.cs et dans le namespace, avant la classe Program, ajoutez "internal class NamespaceDoc" : une classe vide mais avec un commentaire normalisé expliquant par exemple le rôle de l'application. Voici un exemple : 
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/db834f3b-faeb-4eb4-9f33-2e4cae20859b!
-lancez l'application pour générer à nouveau le xml. Dajns Sandclastle, partie droite, supprimez les fichiers xml et exe pour les récupérer à nouveau, puis générer à nouveau la documentation. Normalement l'erreur a disparu.
+Lancez l'application pour générer à nouveau le xml. Dans Sandclastle, partie droite, supprimez les fichiers xml et exe pour les récupérer à nouveau, puis générer à nouveau la documentation. Normalement l'erreur a disparu.
 
 Une telle documentation sera très utile pour un développeur qui veut utiliser ces classes.
 D'une manière générale, quand vous utilisez des classes existantes, par exemple celles proposées par Visual Studio, vous pourrez facilement trouver les documentations techniques correspondantes sur Internet.
