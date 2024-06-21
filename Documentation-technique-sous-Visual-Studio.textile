@@ -62,7 +62,9 @@ Double cliquez sur "index.html". Dans le navigateur, vous devriez obtenir quelqu
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/22609a8c-809f-4550-a78c-294f73330297!
 On peut voir la liste des classes du projet, et, si vous sélectionnez une classe, vous pourrez voir la hiérarchie de la classe (de qui elle hérite), sa signature, le constructeur et les méthodes publiques (juste le nom et la description) et les propriétés non privées. En cliquant sur une méthode, vous aurez toutes les informations qui la concerne, sauf bien sûr le contenu (son code).
 Attention, vous voyez les méthodes de la classe, mais aussi les méthodes héritées, provenant des classes mères.
-Il est possible que vous ayez un message en rouge si certaines balises n'ont pas pu être interprétées. Si vous arrivez à voir l'ensemble des classes et les méthodes qu'elles contiennent, c'est le principal.
+Si vous obtenez un message en rouge du type "[Missing <summary> documentation for "N:NomNamespace"]" (avec "NomNamespace" contenant le nom de votre Namespace), alors cela vient du fait qu'il manque un commentaire spécifique pour le namespace. Pour cela, dans Visual Studio, ouvrez le fichier Program.cs et dans le namespace, avant la classe Program, ajoutez "internal class NamespaceDoc" : une classe vide mais avec un commentaire normalisé expliquant par exemple le rôle de l'application. Voici un exemple : 
+!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/db834f3b-faeb-4eb4-9f33-2e4cae20859b!
+lancez l'application pour générer à nouveau le xml. Dajns Sandclastle, partie droite, supprimez les fichiers xml et exe pour les récupérer à nouveau, puis générer à nouveau la documentation. Normalement l'erreur a disparu.
 
 Une telle documentation sera très utile pour un développeur qui veut utiliser ces classes.
 D'une manière générale, quand vous utilisez des classes existantes, par exemple celles proposées par Visual Studio, vous pourrez facilement trouver les documentations techniques correspondantes sur Internet.
