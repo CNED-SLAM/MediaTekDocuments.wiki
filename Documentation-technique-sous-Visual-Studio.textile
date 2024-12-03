@@ -35,7 +35,7 @@ Allez à l'adresse suivante :
 
 "https://github.com/EWSoftware/SHFB/releases":https://github.com/EWSoftware/SHFB/releases
 
-Vous devriez tomber sur la page GitHub de téléchargement de l'outil. Au moment de la création de cette fiche, c'était la version : "v2024.2.18.0". Juste un peu plus bas dans la page, il y a 3 liens car vous pouvez récupérer l'installeur ou le code source (sous 2 formats). Cliquez sur le premier lien "SHFBInstaller_v2024.2.18.0.zip".
+Vous devriez tomber sur la page GitHub de téléchargement de l'outil. Au moment de la création de cette fiche, c'était la version : "v2024.2.18.0". Si une version plus récente est proposée, récupérez-la. Juste un peu plus bas dans la page, il y a 3 liens car vous pouvez récupérer l'installeur ou le code source (sous 2 formats). Cliquez sur le premier lien "SHFBInstaller_v2024.2.18.0.zip" (avec un numéro différent si la version est plus récente).
 Une fois le fichier téléchargé, dézippez-le. Il est possible que, comme pour moi, vous ayez une erreur lors du dézzippage, vous disant qu'un fichier existe déjà et vous demandant de l'écraser : acceptez. J'avoue avoir été étonnée de ce problème, mais cela n'empêche pas le reste de fonctionner.
 Une fois les fichiers dézippés, lancez SandcastleInstaller.exe.
 Passez les premiers écrans en cliquant sur "Next", jusqu'à ce que vous arriviez à l'étape "HTML Help 1 Compiler". Là, 2 possibilités : 
