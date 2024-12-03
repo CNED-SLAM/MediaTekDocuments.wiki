@@ -79,7 +79,7 @@ Maintenant, dans la partie "Projet Explorer > Documentation Sources", vous pouve
 
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/c3afd177-983f-4b26-b383-d04f8ff17d4b!
 
-Il ne reste plus qu'à lancer la génération de la documentation technique en cliquant sur l'icône "Build the help file" ou en passant par le menu "Documentation > Build Project" :
+Il ne reste plus qu'à lancer la génération de la documentation technique en passant par le menu "Documentation > Build Project" ou en cliquant sur l'icône "Build the help file" (voir capture ci-dessous) :
 
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/5581adb9-3516-47fb-9d18-dbd1d4b8cb0a!
 
