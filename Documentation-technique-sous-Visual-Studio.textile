@@ -79,22 +79,32 @@ Maintenant, dans la partie "Projet Explorer > Documentation Sources", vous pouve
 
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/c3afd177-983f-4b26-b383-d04f8ff17d4b!
 
+Ce n'est pas le cas dans cette application, mais dès qu'il y a des packages, un paramétrage supplémentaire est à faire, alors autant le faire tout le temps. A gauche, sélectionnez "Help File". Au centre, cochez "Include root namespace container". Il n'est pas obligatoire mais conseillé de donner un titre, sinon par défaut c'est le titre "Namespaces" qui sera donné. Autant mettre en titre le nom de l'application : 
+
+!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/8186fbee-5aba-468a-a51d-4d7a97beffdf!
+
+Vous pouvez ensuite décider d'inclure dans la documentation, les membres internes et privés. Pour cela, à gauche, sélectionnez "Visibility" et, en plus de ce qui est déja coché, sélectionnez "Internal members", "Private fields" et "Private members" : 
+
+!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/f62ef42f-84d1-4697-abc9-0350133be4e5!
+
 Il ne reste plus qu'à lancer la génération de la documentation technique en passant par le menu "Documentation > Build Project" ou en cliquant sur l'icône "Build the help file" (voir capture ci-dessous) :
 
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/5581adb9-3516-47fb-9d18-dbd1d4b8cb0a!
 
 Vous allez voir des lignes défiler dans la zone centrale, jusqu'à l'obtention du message " Build completed successfully".
 
-!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/c6f8c0e3-e023-44cb-add6-f02892962df1!
+!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/d63b83af-9703-48dc-9b94-845fe75074fd!
 
 Vous pouvez fermer Sandcastle en enregistrant.
 Pour voir la documentation dans un navigateur, allez dans le dossier que vous avez créé pour mémoriser la documentation, sous dossier "Help". Vous devriez voir plusieurs fichiers et dossiers, dont le fichier "index.html".
-Double cliquez sur "index.html". Dans le navigateur, vous devriez obtenir quelque chose qui ressemble à ceci :
+Double cliquez sur "index.html". La documentation technique va s'ouvrir dans le navigateur et vous pourrez accéder aux différents packages et au classes.
 
-!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/22609a8c-809f-4550-a78c-294f73330297!
+!https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/279497df-ed6a-4942-8092-13eb95a81e62!
 
-On peut voir la liste des classes du projet, et, si vous sélectionnez une classe, vous pourrez voir la hiérarchie de la classe (de qui elle hérite), sa signature, le constructeur et les méthodes publiques (juste le nom et la description) et les propriétés non privées. En cliquant sur une méthode, vous aurez toutes les informations qui la concerne, sauf bien sûr le contenu (son code).
+On peut voir la liste des classes du projet, et, si vous sélectionnez une classe, vous pourrez voir la hiérarchie de la classe (de qui elle hérite), sa signature, le constructeur et les membres (propriétés et méthodes) publiques, éventuellement privés suivant le paramétrage que vous avez choisi.
+En cliquant sur une méthode, vous aurez toutes les informations qui la concerne, sauf bien sûr le contenu (son code).
 Attention, vous voyez les méthodes de la classe, mais aussi les méthodes héritées, provenant des classes mères.
+
 Si vous obtenez un message en rouge du type "<code>[Missing <summary> documentation for "N:NomNamespace"]</code>" (avec "NomNamespace" contenant le nom de votre Namespace), alors cela vient du fait qu'il manque un commentaire spécifique pour le namespace. Pour cela, dans Visual Studio, ouvrez le fichier Program.cs et dans le namespace, avant la classe Program, ajoutez "internal class NamespaceDoc" : une classe vide mais avec un commentaire normalisé expliquant par exemple le rôle de l'application. Voici un exemple : 
 
 !https://github.com/CNED-SLAM/MediaTekDocuments/assets/100127886/db834f3b-faeb-4eb4-9f33-2e4cae20859b!
